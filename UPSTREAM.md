@@ -11,7 +11,7 @@ Intentional differentiated fork of the oracle browser bridge, used by the pro-ga
 
 ## Why this file exists
 
-An org-wide audit on 2026-07-24 found that comparing only the *default* branch made
+An org-wide audit on 2026-07-24 found that comparing only the _default_ branch made
 several forks look like zero-delta mirrors when they actually carried unmerged
 StartupBros fixes on side branches. Any future fork-pruning pass must enumerate and
 author-check **all** branches, not just default-branch ahead/behind.
