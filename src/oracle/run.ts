@@ -18,7 +18,7 @@ import { readFiles } from "./files.js";
 import { buildPrompt, buildRequestBody } from "./request.js";
 import { estimateRequestTokens } from "./tokenEstimate.js";
 import { formatElapsed } from "./format.js";
-import { formatFinishLine } from "./finishLine.js";
+import { formatFinishLine, formatFinishTokens } from "./finishLine.js";
 import { getFileTokenStats, printFileTokenStats } from "./tokenStats.js";
 import {
   OracleResponseError,
@@ -674,11 +674,7 @@ export async function runOracle(
   const tokensDisplay = [inputTokens, outputTokens, reasoningTokens, totalTokens]
     .map((value, index) => formatTokenValue(value, usage, index))
     .join("/");
-  const tokensPart = (() => {
-    const parts = tokensDisplay.split("/");
-    if (parts.length !== 4) return tokensDisplay;
-    return `↑${parts[0]} ↓${parts[1]} ↻${parts[2]} Δ${parts[3]}`;
-  })();
+  const tokensPart = formatFinishTokens(tokensDisplay);
 
   const modelPart = sessionIdContainsModel ? null : modelLabel;
   const actualInput = usage.input_tokens;

@@ -17,6 +17,12 @@ export function formatElapsedCompact(ms: number): string {
   return `${hours}h${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function formatFinishTokens(tokensDisplay: string): string {
+  const parts = tokensDisplay.split("/");
+  if (parts.length !== 4) return tokensDisplay;
+  return `↑${parts[0]} ↓${parts[1]} ↻${parts[2]} Δ${parts[3]}`;
+}
+
 export function formatFinishLine({
   elapsedMs,
   model,

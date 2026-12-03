@@ -8,7 +8,7 @@ import type {
 } from "../sessionStore.js";
 import type { OracleResponseMetadata } from "../oracle.js";
 import { renderMarkdownAnsi } from "./markdownRenderer.js";
-import { formatFinishLine } from "../oracle/finishLine.js";
+import { formatFinishLine, formatFinishTokens } from "../oracle/finishLine.js";
 import { sessionStore, wait } from "../sessionStore.js";
 import { formatTokenCount, formatTokenValue } from "../oracle/runUtils.js";
 import type { BrowserLogger } from "../browser/types.js";
@@ -996,11 +996,7 @@ export function formatCompletionSummary(
       ),
     )
     .join("/");
-  const tokensPart = (() => {
-    const parts = tokensDisplay.split("/");
-    if (parts.length !== 4) return tokensDisplay;
-    return `↑${parts[0]} ↓${parts[1]} ↻${parts[2]} Δ${parts[3]}`;
-  })();
+  const tokensPart = formatFinishTokens(tokensDisplay);
   const filesCount = metadata.options?.file?.length ?? 0;
   const filesPart = filesCount > 0 ? `files=${filesCount}` : null;
   const slugPart = options.includeSlug ? `slug=${metadata.id}` : null;
