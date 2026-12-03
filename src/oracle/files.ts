@@ -247,7 +247,7 @@ async function loadGitignoreSets(cwd: string): Promise<GitignoreSet[]> {
         .map((line) => line.trim())
         .filter((line) => line.length > 0 && !line.startsWith("#"));
       if (patterns.length > 0) {
-        sets.push({ dir: path.dirname(filePath), patterns });
+        sets.push({ dir: path.normalize(path.dirname(filePath)), patterns });
       }
     } catch {
       // Ignore unreadable .gitignore files
@@ -263,7 +263,7 @@ function isGitignored(filePath: string, sets: GitignoreSet[]): boolean {
       continue;
     }
     const relative = path.relative(dir, filePath) || path.basename(filePath);
-    if (matchesAny(relative, patterns)) {
+    if (matchesAny(relative.split(path.sep).join("/"), patterns)) {
       return true;
     }
   }
