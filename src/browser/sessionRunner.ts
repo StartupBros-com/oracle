@@ -1,7 +1,7 @@
 import chalk from "chalk";
 import type { RunOracleOptions } from "../oracle.js";
 import { formatTokenCount } from "../oracle/runUtils.js";
-import { formatFinishLine } from "../oracle/finishLine.js";
+import { formatFinishLine, formatFinishTokens } from "../oracle/finishLine.js";
 import type {
   BrowserModelSelectionEvidence,
   BrowserRunWarning,
@@ -281,11 +281,7 @@ export async function runBrowserSessionExecution(
   ]
     .map((value) => formatTokenCount(value))
     .join("/");
-  const tokensPart = (() => {
-    const parts = tokensDisplay.split("/");
-    if (parts.length !== 4) return tokensDisplay;
-    return `↑${parts[0]} ↓${parts[1]} ↻${parts[2]} Δ${parts[3]}`;
-  })();
+  const tokensPart = formatFinishTokens(tokensDisplay);
   const { line1, line2 } = formatFinishLine({
     elapsedMs: browserResult.tookMs,
     model: `${runOptions.model}[browser]`,

@@ -42,7 +42,7 @@ import { resolveModelConfig } from "../oracle/modelResolver.js";
 import { buildPrompt, buildRequestBody } from "../oracle/request.js";
 import { estimateRequestTokens } from "../oracle/tokenEstimate.js";
 import { formatTokenEstimate, formatTokenValue } from "../oracle/runUtils.js";
-import { formatFinishLine } from "../oracle/finishLine.js";
+import { formatFinishLine, formatFinishTokens } from "../oracle/finishLine.js";
 import { sanitizeOscProgress } from "./oscUtils.js";
 import { readFiles } from "../oracle/files.js";
 import { cwd as getCwd } from "node:process";
@@ -336,11 +336,7 @@ export async function performSessionRun({
           ),
         )
         .join("/");
-      const tokensPart = (() => {
-        const parts = tokensDisplay.split("/");
-        if (parts.length !== 4) return tokensDisplay;
-        return `↑${parts[0]} ↓${parts[1]} ↻${parts[2]} Δ${parts[3]}`;
-      })();
+      const tokensPart = formatFinishTokens(tokensDisplay);
       const statusColor =
         summary.rejected.length === 0
           ? kleur.green
